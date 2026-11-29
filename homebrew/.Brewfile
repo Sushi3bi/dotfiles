@@ -14,7 +14,6 @@ cask "font-monaspace" # Monaspace font family
 cask "font-monaspice-nerd-font" # Monaspice Nerd Font family
 cask "font-symbols-only-nerd-font" # Symbols-only Nerd Font family
 cask "ghostty" # Terminal emulator that uses platform-native UI and GPU acceleration
-cask "hammerspoon" # Desktop automation application
 cask "keka" # File archiver
 # cask "key-codes" # Display key code, unicode value and modifier keys state for any key combination
 # cask "shutter-encoder" # Video, audio and image converter
@@ -32,37 +31,30 @@ cask "iina" # Free and open-source media player
 # cask "krita" # Free and open-source painting and sketching program
 cask "signal" # Instant messaging application focusing on security
 cask "soundsource" # Sound and audio controller
-cask "thaw" # Menu bar manager
-# cask "zed" # Multiplayer code editor
-cask "raycast"
+cask "thaw@beta" # Menu bar manager
+cask "zed" # Multiplayer code editor
+cask "terminal-browser"
 
 
 #ai
-cask "codex" # OpenAI's coding agent that runs in your terminal
+# cask "codex" # OpenAI's coding agent that runs in your terminal
 
 brew "ast-grep" # Code searching, linting, rewriting
 brew "ca-certificates" # Mozilla CA certificate store
 brew "bat" # Clone of cat(1) with syntax highlighting and Git integration
-brew "broot" # New way to see and navigate directory trees
-brew "btop" # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "carapace" # Multi-shell multi-command argument completer
 brew "cargo-nextest" # Next-generation test runner for Rust
+brew "container" # Create and run Linux containers using lightweight virtual machines
 brew "coreutils" # GNU File, Shell, and Text utilities
-brew "dust" # More intuitive version of du in rust
-brew "eza" # Modern, maintained replacement for ls
 brew "fd" # Simple, fast and user-friendly alternative to find
-brew "fnm" # Fast and simple Node.js version manager
 brew "fzf" # Command-line fuzzy finder written in Go
 brew "gh" # GitHub command-line tool
 brew "git" # Distributed revision control system
 brew "git-delta" # Syntax-highlighting pager for git and diff output
-brew "gitui" # Blazing fast terminal-ui for git written in rust
 brew "glow" # Render markdown on the CLI
 brew "gnupg" # GNU Privacy Guard (OpenPGP)
-brew "hblock" # Adblocker that creates a hosts file from multiple sources
 brew "htop" # Improved top (interactive process viewer)
 brew "jq" # Lightweight and flexible command-line JSON processor
-#brew "kubefwd" # Bulk port forwarding Kubernetes services for local development
 brew "lazygit" # Simple terminal UI for git commands
 brew "luarocks" # Package manager for the Lua programming language
 brew "mas" # Mac App Store command-line interface
@@ -82,6 +74,7 @@ brew "the_silver_searcher" # Code-search similar to ack
 brew "tealdeer" # Very fast implementation of tldr in Rust
 brew "tree-sitter" # Incremental parsing library
 brew "tree-sitter-cli" # Parser generator tool
+brew "vite-plus" # Unified toolchain and entry point for web development
 brew "xh" # Friendly and fast tool for sending HTTP requests
 brew "zoxide" # Shell extension to navigate your filesystem faster
 brew "zsh" # UNIX shell (command interpreter)

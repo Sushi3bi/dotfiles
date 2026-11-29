@@ -110,5 +110,4 @@ if not ($zoxide_file | path exists) {
   zoxide init nushell | save -f $zoxide_file
 }
 
-source ~/.config/broot/launcher/nushell/boot
 $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
