@@ -7,10 +7,8 @@ tap "xykong/tap"
 
 cask "ungoogled-chromium" # Google Chromium, sans integration with Google
 cask "flux-markdown"
-cask "font-arial" # Arial font family
 cask "font-jetbrains-mono-nerd-font" # JetBrains Mono Nerd Font family
-cask "font-meslo-lg-nerd-font" # Meslo LG Nerd Font family
-cask "font-monaspace" # Monaspace font family
+cask "font-meslo-lg-nerd-font" # Meslo LG Nerd Font familyckk
 cask "font-monaspice-nerd-font" # Monaspice Nerd Font family
 cask "font-symbols-only-nerd-font" # Symbols-only Nerd Font family
 cask "ghostty" # Terminal emulator that uses platform-native UI and GPU acceleration
@@ -94,5 +92,4 @@ mas "Numbers", id: 361304891 # Spreadsheet app
 mas "Pages", id: 361309726 # Word processor and page layout app
 mas "StopTheMadness Pro", id: 6471380298 # Safari browsing quality-of-life extension
 mas "TestFlight", id: 899247664 # Beta testing app for Apple platforms
-mas "Video Converter", id: 1518836004 # Video conversion utility
 # mas "Yesterday For Old Reddit", id: 1603279883 # Old Reddit companion extension
