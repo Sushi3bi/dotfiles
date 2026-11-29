@@ -5,7 +5,6 @@ tap "rsteube/tap" # Third-party tap for completion and shell tooling
 tap "gromgit/brewtils" # Third-party tap with extra Homebrew utilities
 tap "xykong/tap"
 
-cask "ungoogled-chromium" # Google Chromium, sans integration with Google
 cask "flux-markdown"
 cask "font-jetbrains-mono-nerd-font" # JetBrains Mono Nerd Font family
 cask "font-meslo-lg-nerd-font" # Meslo LG Nerd Font familyckk
@@ -59,7 +58,6 @@ brew "mas" # Mac App Store command-line interface
 brew "mole" # Deep clean and optimize your Mac
 brew "ncdu" # NCurses Disk Usage
 brew "neovim" # Ambitious Vim-fork focused on extensibility and agility
-brew "nmap" # Port scanning utility for large networks
 brew "nushell" # Modern shell for the GitHub era
 brew "openssh" # OpenBSD freely-licensed SSH connectivity tools
 brew "pinentry-mac" # Pinentry for GPG on Mac
@@ -67,9 +65,7 @@ brew "posting" # Modern API client that lives in your terminal
 brew "pyenv" # Python version management
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "starship" # Cross-shell prompt for astronauts
-brew "taproom" # Interactive TUI for Homebrew
 brew "the_silver_searcher" # Code-search similar to ack
-brew "tealdeer" # Very fast implementation of tldr in Rust
 brew "tree-sitter" # Incremental parsing library
 brew "tree-sitter-cli" # Parser generator tool
 brew "vite-plus" # Unified toolchain and entry point for web development
