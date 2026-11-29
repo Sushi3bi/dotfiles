@@ -250,8 +250,7 @@ if command -v security >/dev/null 2>&1; then
     export OPENAI_API_KEY="$openai_key"
   fi
 fi
-export OPENAI_API_HOST="api.openai.com"
-eval "$(fnm env --use-on-cd)"
+
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 

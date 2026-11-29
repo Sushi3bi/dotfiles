@@ -9,13 +9,7 @@ if [[ -f ~/.zpath ]]; then
 fi
 
 # Editor
-if which nvim &> /dev/null; then
-  export EDITOR="nvim"
-elif which vim &> /dev/null; then
-  export EDITOR="vim"
-elif which vi &> /dev/null; then
-  export EDITOR="vi"
-fi
+export EDITOR="nvim"
 export VISUAL="zed"
 
 # Pager.
@@ -25,24 +19,6 @@ export PAGER="less -S"
 export CVS_RSH="ssh"
 export CVSEDITOR=$EDITOR
 export RSYNC_RSH="ssh"
-
-# OS-specific environment.
-case $OSTYPE in
-  linux*)
-    [[ -d ~/.linuxbrew ]] && eval $(~/.linuxbrew/bin/brew shellenv)
-    ;;
-  darwin*)
-    # Ignore reading of /etc/profile, which messes with $PATH. We re-enable
-    # reading other system-wide zsh files in ~/.zprofile. See
-    # http://www.zsh.org/mla/users/2015/msg00725.html for details.
-    setopt no_global_rcs
-    # Opt out of Homebrew analytics.
-    export HOMEBREW_NO_ANALYTICS=1
-    ;;
-esac
-
-# Docker
-export DOCKER_BUILDKIT=1
 
 # Set UTF-8 locale.
 export LANG=en_US.UTF-8
