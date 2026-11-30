@@ -1,13 +1,9 @@
 
 tap "buo/cask-upgrade" # Third-party tap for cask upgrade helpers
-tap "homebrew/autoupdate" # Official tap for automatic Homebrew updates and upgrades
-tap "rsteube/tap" # Third-party tap for completion and shell tooling
 tap "gromgit/brewtils" # Third-party tap with extra Homebrew utilities
 tap "xykong/tap"
 
 cask "flux-markdown"
-cask "font-jetbrains-mono-nerd-font" # JetBrains Mono Nerd Font family
-cask "font-meslo-lg-nerd-font" # Meslo LG Nerd Font familyckk
 cask "font-monaspice-nerd-font" # Monaspice Nerd Font family
 cask "font-symbols-only-nerd-font" # Symbols-only Nerd Font family
 cask "ghostty" # Terminal emulator that uses platform-native UI and GPU acceleration
@@ -59,13 +55,11 @@ brew "mole" # Deep clean and optimize your Mac
 brew "ncdu" # NCurses Disk Usage
 brew "neovim" # Ambitious Vim-fork focused on extensibility and agility
 brew "nushell" # Modern shell for the GitHub era
-brew "openssh" # OpenBSD freely-licensed SSH connectivity tools
 brew "pinentry-mac" # Pinentry for GPG on Mac
 brew "posting" # Modern API client that lives in your terminal
 brew "pyenv" # Python version management
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "starship" # Cross-shell prompt for astronauts
-brew "the_silver_searcher" # Code-search similar to ack
 brew "tree-sitter" # Incremental parsing library
 brew "tree-sitter-cli" # Parser generator tool
 brew "vite-plus" # Unified toolchain and entry point for web development
@@ -76,7 +70,6 @@ brew "zsh-autosuggestions" # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-completions" # Additional completion definitions for zsh
 brew "zsh-syntax-highlighting" # Fish shell like syntax highlighting for zsh
 
-#brew  autoupdate start 43200 --upgrade --cleanup --immediate --sudo
 
 mas "DaisyDisk", id: 411643860 # Disk space visualizer
 mas "Developer", id: 640199958 # Apple developer news and videos

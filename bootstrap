@@ -111,7 +111,7 @@ main() {
       if ask "setup homebrew?"; then
         setup_homebrew
       fi
-      if ask "install Hombrew bundle?"; then
+      if ask "install Homebrew bundle?"; then
         log "installing bundled Homebrew packages"
         brew bundle "--file=$(dirname "$0")/homebrew/.Brewfile" || true
         if ask "cleanup Homebrew bundle (remove unmanaged)?"; then

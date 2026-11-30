@@ -2,8 +2,4 @@
 .idea/
 .DS_Store
 nvim/lazy-lock.json
-zed/conversations
-zed/embeddings
-zed/prompts
-.hammerspoon/wm_settings.json
 *.log

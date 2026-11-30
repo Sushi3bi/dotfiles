@@ -1,18 +1,11 @@
-# env
-$env.CARGO_PATH = '~/.cargo/bin'
-$env.USR_BIN = '/usr/local/bin/'
-$env.DOT_NET = '/usr/local/share/dotnet/'
-$env.MONO_PATH = '/Library/Frameworks/Mono.framework/Versions/Current/bin/'
-$env.NODE_EXTRA_CA_CERTS = '/System/Volumes/Data/opt/homebrew/etc/ca-certificates/cert.pem'
+# env (kept in sync with zsh/.zshenv and zsh/.zpath)
+
+$env.PYENV_ROOT = ('~/.pyenv' | path expand)
+$env.NODE_EXTRA_CA_CERTS = '/opt/homebrew/etc/ca-certificates/cert.pem'
 $env.LT_LOAD_ONLY = 'en,uk,ja'
+$env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
 
-$env.PATH = ($env.PATH | split row (char esep)
-    | prepend '/opt/homebrew/bin'
-    | prepend '/opt/homebrew/sbin'
-    | prepend '~/.cargo/bin'
-    | uniq)
-
-# What `brew shellenv` would set, minus PATH (handled above).
+# What `brew shellenv` would set, minus PATH.
 load-env {
   HOMEBREW_PREFIX: '/opt/homebrew'
   HOMEBREW_CELLAR: '/opt/homebrew/Cellar'
@@ -20,25 +13,29 @@ load-env {
   INFOPATH: '/opt/homebrew/share/info:'
 }
 
-
-
 $env.PATH = ($env.PATH | split row (char esep)
-  | append $env.CARGO_PATH
-  | append $env.USR_BIN
-  | append $env.DOT_NET
-  | append $"(pyenv root)/shims"
+  | prepend [
+      ~/.pyenv/shims
+      ~/.pyenv/bin
+      ~/.rd/bin
+      /opt/homebrew/opt/uutils-findutils/libexec/uubin
+      /opt/homebrew/opt/uutils-diffutils/libexec/uubin
+      /opt/homebrew/bin
+      /opt/homebrew/sbin
+      ~/.cargo/bin
+      ~/.local/bin
+      ~/Library/pnpm/bin
+      /usr/local/bin
+    ]
+  | append [/usr/local/share/dotnet ~/.dotnet/tools]
+  | path expand --no-symlink
+  | where {|dir| $dir | path exists }
   | uniq)
-
-$env.PYENV_ROOT = "~/.pyenv" | path expand
-if (( $"($env.PYENV_ROOT)/bin" | path type ) == "dir") {
-  $env.PATH = $env.PATH | prepend $"($env.PYENV_ROOT)/bin" }
-$env.PATH = $env.PATH | prepend $"(pyenv root)/shims"
 
 let brew_token = (do -i { security find-generic-password -w -s 'GITHUB' -a 'HOMEBREW_GITHUB_API_TOKEN' } | complete)
 if ($brew_token.exit_code == 0) and (($brew_token.stdout | str length) > 0) {
   $env.HOMEBREW_GITHUB_API_TOKEN = $brew_token.stdout
 }
-
 
 $env.EDITOR = "nvim"
 $env.VISUAL = "zed"
@@ -76,7 +73,5 @@ let zoxide_file = ($nu.data-dir | path join 'vendor/autoload/zoxide.nu')
 if not ($zoxide_file | path exists) {
   zoxide init nushell | save -f $zoxide_file
 }
-
-$env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
 
 source ~/.config/vite-plus/env.nu

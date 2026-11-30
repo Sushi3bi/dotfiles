@@ -1,43 +1,21 @@
 [core]
 	excludesFile = ~/.config/git/ignore
-
 	editor = nvim
-	#pager = delta
-	pager = delta --detect-dark-light always --features="$(defaults read -globalDomain AppleInterfaceStyle &> /dev/null && echo tokyo-night-moon || echo tokyo-night-day)"
+	# --features replaces [delta] features, so the light/dark pick is repeated here.
+	pager = delta --features="$(defaults read -globalDomain AppleInterfaceStyle &> /dev/null && echo tokyo-night-moon || echo tokyo-night-day)"
 
 [interactive]
-	#diffFilter = delta --color-only --features=interactive
-	#diffFilter = delta --color-only --features=interactive --detect-dark-light always
-	diffFilter = delta --color-only --detect-dark-light always --features="$(defaults read -globalDomain AppleInterfaceStyle &> /dev/null && echo tokyo-night-moon || echo tokyo-night-day)"
+	diffFilter = delta --color-only --features="$(defaults read -globalDomain AppleInterfaceStyle &> /dev/null && echo tokyo-night-moon || echo tokyo-night-day)"
 
 [include]
-    path = ~/.config/git/themes.gitconfig
+	path = ~/.config/git/themes.gitconfig
 
 [delta]
-  true-color = always
-  navigate = true  # use n and N to move between diff sections
-  #light = false
-  features = decorations side-by-side line-numbers
-
-[alias]
-
+	true-color = always
+	navigate = true  # n / N jump between files
 
 [branch]
 	sort = -committerdate
-
-[color]
-	diff = auto
-	status = auto
-	branch = auto
-
-[commit]
-	gpgsign = true
-
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	required = true
-	process = git-lfs filter-process
 
 [merge]
 	conflictstyle = diff3
@@ -51,8 +29,8 @@
 	rebase = true
 
 [rebase]
-    autoStash = true
-    autosquash = true
+	autoStash = true
+	autoSquash = true
 	updateRefs = true
 
 [push]
@@ -69,7 +47,12 @@
 
 [commit]
 	gpgsign = true
+
+[tag]
+	gpgSign = true
+
 [init]
 	defaultBranch = main
+
 [credential]
 	helper = osxkeychain

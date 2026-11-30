@@ -12,9 +12,6 @@ return {
         wrap = true,           -- sets vim.opt.wrap
       },
     },
-    diagnostics = {
-      virtual_text = function(_, bufnr) return vim.bo[bufnr].filetype ~= "markdown" end,
-    },
     autocmds = {
       markdown_display = {
         {
