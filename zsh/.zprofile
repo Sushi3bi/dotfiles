@@ -1,3 +1,3 @@
-# Re-enable sourcing of system files, which we disabled in  ~/.zshenv. See
-# http://www.zsh.org/mla/users/2015/msg00725.html for details.
-setopt global_rcs
+# Login shells only, after /etc/zprofile. Its path_helper puts /usr/bin and
+# friends ahead of Homebrew; restore our order.
+source ~/.zpath

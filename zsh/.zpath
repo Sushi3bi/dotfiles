@@ -1,79 +1,43 @@
-#
-# zpath - Sets PATH related variables.
-#
+# PATH and fpath. Sourced from .zshenv (every shell) and again from .zprofile,
+# because macOS /etc/zprofile (path_helper) moves system dirs to the front in
+# login shells. `typeset -U` keeps the first occurrence, so re-sourcing restores
+# this order.
 
-# Automatically remove duplicates from these arrays.
-typeset -U path cdpath fpath manpath
+# Marking the scalars too keeps `export PATH="x:$PATH"` from tools deduped.
+typeset -U path PATH fpath FPATH
 
-# System $PATH.
 path=(
+  ~/.local/share/vite-plus/bin
+  ~/.pyenv/shims
+  ~/.pyenv/bin
+  ~/.rd/bin
   /opt/homebrew/bin
   /opt/homebrew/sbin
-  /opt/homebrew/opt/openjdk/bin
+  ~/.cargo/bin
+  ~/.local/bin
+  ~/Library/pnpm/bin
   /usr/local/bin
   /usr/bin
   /bin
-  /usr/local/sbin
   /usr/sbin
   /sbin
-  /Library/Frameworks/Mono.framework/Versions/Current/bin
+  $path
   /usr/local/share/dotnet
   ~/.dotnet/tools
-  /usr/X11R6/bin
-  ~/.deno/bin
-  $path
+  /Library/Frameworks/Mono.framework/Versions/Current/bin
+  ~/.local/share/vite-plus/fallback-bin
 )
 
-# Man pages.
-manpath=(
-  /usr/local/man
-  /usr/man
+fpath=(
+  /opt/homebrew/share/zsh/site-functions
+  /opt/homebrew/share/zsh-completions
+  $fpath
 )
 
-# OS-specific paths.
-case $OSTYPE in
-  darwin*)
-    # Apple's X11 binaries.
-    path=( $path /usr/X11R6/bin )
-    # Default MacPorts installations.
-    #path=( /opt/local/bin /opt/local/sbin $path )
-    #manpath=( /opt/local/share/man $manpath )
-    ;;
-esac
+[[ -f ~/.zpath.local ]] && source ~/.zpath.local
 
-# Rust
-path=( ~/.cargo/bin $path )
-
-# Source local paths.
-if [[ -f ~/.zpath.local ]]; then
-  source ~/.zpath.local
-fi
-
-# Home prefix has highest precedence, thus sourced last.
-path=( ~/bin $path )
-manpath=( ~/man $manpath )
-if [[ -d ~/.gem && -d ~/.gem/ruby ]]; then
-  foreach dir (~/.gem/ruby/*) { path=( $dir/bin $path ) }
-fi
-
-# Removes non-existent directories from an array.
-clean-path () {
-  local element
-  local build
-  build=()
-  # Make sure that this works even with variables containing IFS characters,
-  # if you're crazy enough to setopt shwordsplit.
-  eval '
-  foreach element in "$'"$1"'[@]"; do
-      [[ -d "$element" ]] && build=("$build[@]" "$element")
-  done
-  '"$1"'=( "$build[@]" )
-  '
-}
-
-# Finally, clean the path variables.
-clean-path path
-clean-path manpath
-clean-path fpath
+# Drop directories that don't exist.
+path=($^path(N-/))
+fpath=($^fpath(N-/))
 
 # vim: ft=zsh
