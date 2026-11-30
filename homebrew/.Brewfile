@@ -38,7 +38,6 @@ brew "bat" # Clone of cat(1) with syntax highlighting and Git integration
 brew "carapace" # Multi-shell multi-command argument completer
 brew "cargo-nextest" # Next-generation test runner for Rust
 brew "container" # Create and run Linux containers using lightweight virtual machines
-brew "coreutils" # GNU File, Shell, and Text utilities
 brew "difftastic" # Structural diff that understands syntax
 brew "fd" # Simple, fast and user-friendly alternative to find
 brew "fzf" # Command-line fuzzy finder written in Go

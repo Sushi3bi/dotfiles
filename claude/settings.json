@@ -1,0 +1,9 @@
+{
+  "model": "opus",
+  "theme": "auto",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  }
+}

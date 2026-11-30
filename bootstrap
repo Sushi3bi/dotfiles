@@ -114,9 +114,14 @@ main() {
       if ask "install Homebrew bundle?"; then
         log "installing bundled Homebrew packages"
         brew bundle "--file=$(dirname "$0")/homebrew/.Brewfile" || true
-        if ask "cleanup Homebrew bundle (remove unmanaged)?"; then
-          log "cleaning up unmanaged Homebrew packages"
-          brew bundle cleanup "--file=$(dirname "$0")/homebrew/.Brewfile" --force || true
+        # Dry run first so nothing unlisted is removed without seeing it.
+        unmanaged="$(brew bundle cleanup "--file=$(dirname "$0")/homebrew/.Brewfile" 2>/dev/null || true)"
+        if [ -n "$unmanaged" ]; then
+          printf '%s\n' "$unmanaged" 1>&2
+          if ask "remove the unmanaged packages listed above?"; then
+            log "cleaning up unmanaged Homebrew packages"
+            brew bundle cleanup "--file=$(dirname "$0")/homebrew/.Brewfile" --force || true
+          fi
         fi
       fi
       if ask "tune macOS system settings?"; then

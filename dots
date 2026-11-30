@@ -132,6 +132,7 @@ ${dotdir}/zsh/.zprofile	${HOME}/.zprofile
 ${dotdir}/zsh/.zshenv	${HOME}/.zshenv
 ${dotdir}/zsh/.zshrc	${HOME}/.zshrc
 ${dotdir}/starship/starship.toml	${HOME}/.config/starship.toml
+${dotdir}/claude/settings.json	${HOME}/.claude/settings.json
 EOF
 
   info "All links created."

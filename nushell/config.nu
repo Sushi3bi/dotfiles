@@ -14,8 +14,6 @@ load-env {
 
 $env.PATH = ($env.PATH | split row (char esep)
   | prepend [
-      /opt/homebrew/opt/uutils-findutils/libexec/uubin
-      /opt/homebrew/opt/uutils-diffutils/libexec/uubin
       /opt/homebrew/bin
       /opt/homebrew/sbin
       ~/.cargo/bin
@@ -52,22 +50,17 @@ $env.TRANSIENT_PROMPT_COMMAND_RIGHT = { ||
     )
 }
 
-let dir = ($nu.data-dir | path join 'vendor/autoload')
-if not ($dir | path exists) {
-  mkdir $dir
-}
-let starship_file = ($nu.data-dir | path join 'vendor/autoload/starship.nu')
-if not ($starship_file | path exists) {
-  starship init nu | save -f $starship_file
-}
-let carapace_file = ($nu.data-dir | path join 'vendor/autoload/carapace.nu')
-if not ($carapace_file | path exists) {
-  carapace _carapace nushell | save -f $carapace_file
-}
-
-let zoxide_file = ($nu.data-dir | path join 'vendor/autoload/zoxide.nu')
-if not ($zoxide_file | path exists) {
-  zoxide init nushell | save -f $zoxide_file
-}
+# Regenerate tool init scripts on every start (~20ms) so they never go stale
+# after a `brew upgrade`. vendor/autoload is sourced after this file.
+let autoload = ($nu.data-dir | path join 'vendor/autoload')
+mkdir $autoload
+[
+  [tool args file];
+  [starship [init nu] starship.nu]
+  [carapace [_carapace nushell] carapace.nu]
+  [zoxide [init nushell] zoxide.nu]
+] | where {|it| which $it.tool | is-not-empty } | each {|it|
+  run-external $it.tool ...$it.args | save -f ($autoload | path join $it.file)
+} | ignore
 
 source ~/.config/vite-plus/env.nu

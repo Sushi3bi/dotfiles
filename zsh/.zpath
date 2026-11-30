@@ -8,8 +8,6 @@ typeset -U path PATH fpath FPATH
 
 path=(
   ~/.local/share/vite-plus/bin
-  /opt/homebrew/opt/uutils-findutils/libexec/uubin  # same as nushell
-  /opt/homebrew/opt/uutils-diffutils/libexec/uubin
   /opt/homebrew/bin
   /opt/homebrew/sbin
   ~/.cargo/bin
