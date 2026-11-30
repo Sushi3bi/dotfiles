@@ -83,3 +83,5 @@ if not ($zoxide_file | path exists) {
 }
 
 $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
+
+source ~/.config/vite-plus/env.nu

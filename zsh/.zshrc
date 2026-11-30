@@ -240,16 +240,7 @@ fi
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-export DENO_INSTALL="$HOME/.deno"
 export DOTNET_CLI_TELEMETRY_OPTOUT="1"
-
-#todo:set into separate file
-if command -v security >/dev/null 2>&1; then
-  openai_key="$(security find-generic-password -w -s 'OPEN_API' -a 'ACCESS_KEY' 2>/dev/null || true)"
-  if [[ -n "$openai_key" ]]; then
-    export OPENAI_API_KEY="$openai_key"
-  fi
-fi
 
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
@@ -263,3 +254,6 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 source <(carapace _carapace)
 eval "$(pyenv init -)"
+
+# Vite+ bin (https://viteplus.dev)
+. "$HOME/.config/vite-plus/env"
