@@ -74,7 +74,6 @@ brew "zoxide" # Shell extension to navigate your filesystem faster
 brew "zsh" # UNIX shell (command interpreter)
 brew "zsh-autosuggestions" # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-completions" # Additional completion definitions for zsh
-brew "zsh-history-substring-search" # Zsh port of Fish shell's history search
 brew "zsh-syntax-highlighting" # Fish shell like syntax highlighting for zsh
 
 #brew  autoupdate start 43200 --upgrade --cleanup --immediate --sudo

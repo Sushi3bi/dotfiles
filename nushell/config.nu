@@ -3,8 +3,6 @@ $env.CARGO_PATH = '~/.cargo/bin'
 $env.USR_BIN = '/usr/local/bin/'
 $env.DOT_NET = '/usr/local/share/dotnet/'
 $env.MONO_PATH = '/Library/Frameworks/Mono.framework/Versions/Current/bin/'
-$env.JDK = '/opt/homebrew/opt/openjdk/bin'
-$env.CPPFLAGS = '-I/opt/homebrew/opt/openjdk/include'
 $env.NODE_EXTRA_CA_CERTS = '/System/Volumes/Data/opt/homebrew/etc/ca-certificates/cert.pem'
 $env.LT_LOAD_ONLY = 'en,uk,ja'
 
@@ -14,15 +12,13 @@ $env.PATH = ($env.PATH | split row (char esep)
     | prepend '~/.cargo/bin'
     | uniq)
 
-load-env (/opt/homebrew/bin/brew shellenv
-    | lines
-    | str replace 'export ' ''
-    | str replace -a '"' ''
-    | split column '='
-    | rename name value
-    | where name != "PATH"
-    | reduce -f {} {|it, acc| $acc | upsert $it.name $it.value }
-)
+# What `brew shellenv` would set, minus PATH (handled above).
+load-env {
+  HOMEBREW_PREFIX: '/opt/homebrew'
+  HOMEBREW_CELLAR: '/opt/homebrew/Cellar'
+  HOMEBREW_REPOSITORY: '/opt/homebrew'
+  INFOPATH: '/opt/homebrew/share/info:'
+}
 
 
 
@@ -30,7 +26,6 @@ $env.PATH = ($env.PATH | split row (char esep)
   | append $env.CARGO_PATH
   | append $env.USR_BIN
   | append $env.DOT_NET
-  | append $env.JDK
   | append $"(pyenv root)/shims"
   | uniq)
 

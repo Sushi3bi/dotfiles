@@ -13,11 +13,13 @@ export PAGER="less -S"
 export HOMEBREW_PREFIX=/opt/homebrew
 export HOMEBREW_CELLAR=/opt/homebrew/Cellar
 export HOMEBREW_REPOSITORY=/opt/homebrew
-export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
+export INFOPATH=/opt/homebrew/share/info:  # trailing ':' keeps system defaults
 
 export PYENV_ROOT="$HOME/.pyenv"
 
 export NODE_EXTRA_CA_CERTS=/opt/homebrew/etc/ca-certificates/cert.pem
+export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
+export LT_LOAD_ONLY='en,uk,ja'
 
 # Telemetry opt-outs.
 export DO_NOT_TRACK=1
