@@ -1,6 +1,6 @@
 [core]
 	excludesFile = ~/.config/git/ignore
-	editor = nvim
+	editor = hx
 	# --features replaces [delta] features, so the light/dark pick is repeated here.
 	pager = delta --features="$(defaults read -globalDomain AppleInterfaceStyle &> /dev/null && echo tokyo-night-moon || echo tokyo-night-day)"
 
@@ -13,6 +13,12 @@
 [delta]
 	true-color = always
 	navigate = true  # n / N jump between files
+
+# Structural diffs with difftastic, on demand; delta stays the default pager.
+[alias]
+	dft = -c diff.external=difft diff
+	dlog = -c diff.external=difft log -p --ext-diff
+	dshow = -c diff.external=difft show --ext-diff
 
 [branch]
 	sort = -committerdate
@@ -43,7 +49,14 @@
 [user]
 	name = Bohdan Pavlov
 	email = bohdan.pavlov.o@gmail.com
-	signingkey = 0xB4AD2CF8A43E0326
+	signingkey = ~/.ssh/git_signing.pub
+
+# Sign with an SSH key (no GPG). Old GPG-signed commits keep their signatures.
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
 
 [commit]
 	gpgsign = true

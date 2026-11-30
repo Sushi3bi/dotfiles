@@ -1,6 +1,5 @@
 # env (kept in sync with zsh/.zshenv and zsh/.zpath)
 
-$env.PYENV_ROOT = ('~/.pyenv' | path expand)
 $env.NODE_EXTRA_CA_CERTS = '/opt/homebrew/etc/ca-certificates/cert.pem'
 $env.LT_LOAD_ONLY = 'en,uk,ja'
 $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
@@ -15,9 +14,6 @@ load-env {
 
 $env.PATH = ($env.PATH | split row (char esep)
   | prepend [
-      ~/.pyenv/shims
-      ~/.pyenv/bin
-      ~/.rd/bin
       /opt/homebrew/opt/uutils-findutils/libexec/uubin
       /opt/homebrew/opt/uutils-diffutils/libexec/uubin
       /opt/homebrew/bin
@@ -37,11 +33,11 @@ if ($brew_token.exit_code == 0) and (($brew_token.stdout | str length) > 0) {
   $env.HOMEBREW_GITHUB_API_TOKEN = $brew_token.stdout
 }
 
-$env.EDITOR = "nvim"
+$env.EDITOR = "hx"
 $env.VISUAL = "zed"
 
 # config
-$env.config.buffer_editor = "nvim"
+$env.config.buffer_editor = "hx"
 $env.config.show_banner = false
 
 $env.TRANSIENT_PROMPT_COMMAND = ^starship module character

@@ -39,29 +39,26 @@ brew "carapace" # Multi-shell multi-command argument completer
 brew "cargo-nextest" # Next-generation test runner for Rust
 brew "container" # Create and run Linux containers using lightweight virtual machines
 brew "coreutils" # GNU File, Shell, and Text utilities
+brew "difftastic" # Structural diff that understands syntax
 brew "fd" # Simple, fast and user-friendly alternative to find
 brew "fzf" # Command-line fuzzy finder written in Go
 brew "gh" # GitHub command-line tool
 brew "git" # Distributed revision control system
 brew "git-delta" # Syntax-highlighting pager for git and diff output
 brew "glow" # Render markdown on the CLI
-brew "gnupg" # GNU Privacy Guard (OpenPGP)
-brew "htop" # Improved top (interactive process viewer)
+brew "bottom" # Rust system monitor (btm), replaces htop
 brew "jq" # Lightweight and flexible command-line JSON processor
 brew "lazygit" # Simple terminal UI for git commands
 brew "luarocks" # Package manager for the Lua programming language
 brew "mas" # Mac App Store command-line interface
 brew "mole" # Deep clean and optimize your Mac
-brew "ncdu" # NCurses Disk Usage
-brew "neovim" # Ambitious Vim-fork focused on extensibility and agility
+brew "dua-cli" # Rust disk usage analyzer (dua i), replaces ncdu
+brew "helix" # Post-modern modal text editor (hx)
 brew "nushell" # Modern shell for the GitHub era
-brew "pinentry-mac" # Pinentry for GPG on Mac
 brew "posting" # Modern API client that lives in your terminal
-brew "pyenv" # Python version management
+brew "uv" # Python versions, venvs and tools
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "starship" # Cross-shell prompt for astronauts
-brew "tree-sitter" # Incremental parsing library
-brew "tree-sitter-cli" # Parser generator tool
 brew "vite-plus" # Unified toolchain and entry point for web development
 brew "xh" # Friendly and fast tool for sending HTTP requests
 brew "zoxide" # Shell extension to navigate your filesystem faster

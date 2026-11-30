@@ -37,8 +37,6 @@ eval "$(starship init zsh)"
 [[ -t 0 ]] && source <(fzf --zsh)  # Ctrl-R history menu; needs a tty
 source ~/.config/vite-plus/env
 
-alias docker=nerdctl
-
 # Read the Homebrew GitHub token from the Keychain on first `brew` use.
 brew() {
   if [[ -z ${HOMEBREW_GITHUB_API_TOKEN-} ]]; then
@@ -54,7 +52,3 @@ brew() {
 # Nushell-style hints and highlighting. Highlighting must be sourced last.
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/b.pavlov/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)

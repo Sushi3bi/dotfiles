@@ -1,0 +1,14 @@
+# Uses the terminal's 16 colors, so it follows Ghostty's light/dark Tokyo Night.
+theme = "base16_terminal"
+
+[editor]
+line-number = "relative"
+bufferline = "multiple"
+color-modes = true
+soft-wrap.enable = true
+
+[editor.cursor-shape]
+insert = "bar"
+
+[editor.file-picker]
+hidden = false  # show dotfiles; .gitignore is still respected

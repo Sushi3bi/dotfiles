@@ -109,8 +109,6 @@ main() {
   # Ensure common directories exist (idempotent)
   ensure_dir "$HOME/.config"
   ensure_dir "$HOME/Library/Application Support/nushell"
-  ensure_dir "$HOME/.gnupg"
-  chmod 700 "$HOME/.gnupg" 2>/dev/null || true
   ensure_dir "$HOME/.config/git"
 
   # Link map (src<TAB>dst); TAB-delimited to allow spaces in paths
@@ -121,13 +119,12 @@ main() {
     link_path "$src" "$dst"
   done <<EOF
 ${dotdir}/nushell/config.nu	${HOME}/Library/Application Support/nushell/config.nu
-${dotdir}/nvim	${HOME}/.config/nvim
+${dotdir}/helix	${HOME}/.config/helix
 ${dotdir}/bat	${HOME}/.config/bat
 ${dotdir}/ghostty	${HOME}/.config/ghostty
-${dotdir}/gpg/gpg-agent.conf	${HOME}/.gnupg/gpg-agent.conf
-${dotdir}/gpg/gpg.conf	${HOME}/.gnupg/gpg.conf
 ${dotdir}/git/ignore	${HOME}/.config/git/ignore
 ${dotdir}/git/themes.gitconfig	${HOME}/.config/git/themes.gitconfig
+${dotdir}/git/allowed_signers	${HOME}/.config/git/allowed_signers
 ${dotdir}/git/.gitconfig	${HOME}/.gitconfig
 ${dotdir}/homebrew/.Brewfile	${HOME}/.Brewfile
 ${dotdir}/zsh/.zpath	${HOME}/.zpath
