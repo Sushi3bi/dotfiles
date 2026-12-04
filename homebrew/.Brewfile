@@ -2,6 +2,7 @@
 tap "buo/cask-upgrade" # Third-party tap for cask upgrade helpers
 tap "gromgit/brewtils" # Third-party tap with extra Homebrew utilities
 tap "xykong/tap"
+tap "koekeishiya/formulae" # skhd hotkey daemon
 
 cask "flux-markdown"
 cask "font-monaspice-nerd-font" # Monaspice Nerd Font family
@@ -56,6 +57,7 @@ brew "helix" # Post-modern modal text editor (hx)
 brew "nushell" # Modern shell for the GitHub era
 brew "posting" # Modern API client that lives in your terminal
 brew "uv" # Python versions, venvs and tools
+brew "koekeishiya/formulae/skhd" # Simple hotkey daemon for macOS
 brew "ripgrep" # Search tool like grep and The Silver Searcher
 brew "starship" # Cross-shell prompt for astronauts
 brew "vite-plus" # Unified toolchain and entry point for web development

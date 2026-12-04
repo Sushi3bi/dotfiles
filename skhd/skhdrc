@@ -1,0 +1,9 @@
+# skhd: global hotkeys. Reload with `skhd --reload` (or restart the service).
+# hyper = cmd + ctrl + alt + shift (Caps Lock via Hyperkey)
+
+# App launcher / switcher
+hyper - 1 : open -a "Safari"
+hyper - 2 : open -a "T3 Code (Beta)"
+hyper - 3 : open -a "Rex"
+hyper - 4 : open -a "Signal"
+hyper - 5 : open -a "Canary Mail"

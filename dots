@@ -122,6 +122,7 @@ ${dotdir}/nushell/config.nu	${HOME}/Library/Application Support/nushell/config.n
 ${dotdir}/helix	${HOME}/.config/helix
 ${dotdir}/bat	${HOME}/.config/bat
 ${dotdir}/ghostty	${HOME}/.config/ghostty
+${dotdir}/skhd	${HOME}/.config/skhd
 ${dotdir}/git/ignore	${HOME}/.config/git/ignore
 ${dotdir}/git/themes.gitconfig	${HOME}/.config/git/themes.gitconfig
 ${dotdir}/git/allowed_signers	${HOME}/.config/git/allowed_signers
